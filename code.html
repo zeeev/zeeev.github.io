@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code | Zev Kronenberg</title>
+  <meta name="description" content="Code by Zev Kronenberg, Ph.D., computational biologist.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+<nav class="side" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="papers.html">Papers</a>
+  <a href="talks.html">Talks</a>
+  <a href="code.html" aria-current="page">Code</a>
+  <a href="resume.html">Resume</a>
+  <a href="blog/index.html">Scribblings</a>
+</nav>
+<header class="top">
+  <h1>Code</h1>
+</header>
+<main>
+  <section>
+    <ul class="entries">
+      <li>
+        <span class="when">Cancer</span>
+        <div>
+          <h3><a href="https://github.com/PacificBiosciences/pbfusion">pbfusion</a></h3>
+          <p>Finds gene fusions. These happen when two separate genes join together, and some of them drive cancer. It works on long-read RNA (PacBio Iso-Seq) data. Downloaded more than 11,000 times from Bioconda.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Cancer</span>
+        <div>
+          <h3><a href="https://github.com/PacificBiosciences/owl">owl</a></h3>
+          <p>Detects microsatellite instability (MSI) in long-read data. MSI is a sign that a tumor has trouble repairing its DNA. Owl measures repeats on each copy of the genome separately, then gives every sample a score. Written in Rust.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Assembly</span>
+        <div>
+          <h3><a href="https://github.com/PacificBiosciences/pbipa">ipa</a></h3>
+          <p>Puts genomes together from HiFi reads. I worked on the phasing. That step, a tool called Nighthawk, keeps the DNA inherited from each parent separate. Downloaded more than 43,000 times from Bioconda.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Variants</span>
+        <div>
+          <h3><a href="https://github.com/PacificBiosciences/pbAA">pbaa</a></h3>
+          <p>A de novo clustering and consensus tool for HiFi reads. It sorts reads from targeted regions into groups and builds an accurate sequence for each one, even when the number of gene copies is unknown. Downloaded more than 22,000 times from Bioconda.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Variants</span>
+        <div>
+          <h3><a href="https://github.com/zeeev/wham">Wham</a></h3>
+          <p>Finds structural variants in short reads. These are large changes to the genome, such as deletions, duplications and inversions. I built it during my Ph.D., and it can also test whether variants are linked to a trait. Downloaded more than 38,000 times from Bioconda.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Phasing</span>
+        <div>
+          <h3><a href="https://github.com/phasegenomics/FALCON-Phase">FALCON-Phase</a></h3>
+          <p>Phases genomic contigs using Hi-C data. Hi-C shows which pieces of DNA sit close together in the cell. FALCON-Phase uses that to separate the two parental copies of a genome at the scale of whole chromosomes. Phase Genomics and PacBio developed it together.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer><p>Zev Kronenberg</p></footer>
+</body>
+</html>
