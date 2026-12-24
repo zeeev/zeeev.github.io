@@ -33,7 +33,8 @@ Sky blue, coral and a brighter mint were also considered.
 - The accent is also set as `BACKBONE` in `helix.js`. Change both together.
 - Printed pages use a darker amber (`#8a5a00`) so it reads on white paper. It is set in
   the print section of `style.css`.
-- The colored rungs in the DNA strand are separate and stay as they are.
+- The colored rungs in the DNA strand are separate: green pairs with coral, blue with
+  violet. Keep all four clearly different from the accent.
 
 ## Type and layout
 
@@ -63,6 +64,9 @@ row was too wide. The split also shows which links leave the site.
 
 `helix.js` draws a strand on the home page that drifts down and dissolves into 0s
 and 1s: biology turning into data. The settings are at the top of the file.
+Keep it true to real DNA, because geneticists notice: right-handed, 10.5 base pairs
+per turn (`PER_TURN`), spacing tied to the strand's width (`RISE`), one wide and one
+narrow groove (`GROOVE`), and the front edge drawn over the back one.
 
 - It stays behind the text and is much fainter on narrow screens.
 - It holds still for people who ask their device for less motion. Keep that.
