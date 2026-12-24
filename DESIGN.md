@@ -67,6 +67,8 @@ and 1s: biology turning into data. The settings are at the top of the file.
 Keep it true to real DNA, because geneticists notice: right-handed, 10.5 base pairs
 per turn (`PER_TURN`), spacing tied to the strand's width (`RISE`), one wide and one
 narrow groove (`GROOVE`), and the front edge drawn over the back one.
+Each base dissolves into its own two bits (A 00, C 01, G 10, T 11), so partners are
+exact opposites. The edges fade out as dots because they carry no sequence.
 
 - It stays behind the text and is much fainter on narrow screens.
 - It holds still for people who ask their device for less motion. Keep that.

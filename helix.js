@@ -12,7 +12,11 @@
   var GROOVE = 130;        // degrees between the two edges (180 would make the grooves equal)
   var DISSOLVE_FROM = 0.3; // where strands start to break up (0 = top, 1 = bottom)
   var DISSOLVE_TO = 0.75;  // where the last pieces let go
-  var BASES = [['#6fd08c', '#f08a80'], ['#74aef0', '#cf9af2']]; // A-T, C-G
+  // Four bases need two bits each. Partners are exact opposites: A 00 with T 11, C 01 with G 10
+  var BASES = [
+    [{ color: '#6fd08c', bits: '00' }, { color: '#f08a80', bits: '11' }], // A-T
+    [{ color: '#74aef0', bits: '01' }, { color: '#cf9af2', bits: '10' }]  // C-G
+  ];
   var BACKBONE = '#f2b866';
 
   var W, H, strands;
@@ -38,8 +42,9 @@
     }
   }
 
-  // One piece of a strand: a dot while attached, a falling bit once it lets go
-  function piece(s, k, id, slot, x, y, size, color, depth, t) {
+  // One piece of a strand: a dot while attached. Once it lets go, a base falls as its
+  // two bits; the edges carry no sequence, so they fall as fading dots.
+  function piece(s, k, id, slot, x, y, size, color, depth, bits) {
     var letGo = H * (DISSOLVE_FROM + (DISSOLVE_TO - DISSOLVE_FROM) * rand(id, slot, k));
     var fall = (y - letGo) / (H - letGo);
     ctx.fillStyle = color;
@@ -50,9 +55,10 @@
     }
     if (fall < 1) {
       var drift = (rand(slot, id, k + 5) - 0.5) * s.amp * 2.2;
-      var flip = Math.floor(t * 0.7 + rand(id, k, slot) * 9) % 2;
       ctx.globalAlpha = s.alpha * depth * (1 - fall);
-      ctx.fillText(flip ? '1' : '0', x + drift * fall, y + fall * fall * H * 0.15);
+      x += drift * fall; y += fall * fall * H * 0.15;
+      if (bits) ctx.fillText(bits, x, y);
+      else { ctx.beginPath(); ctx.arc(x, y, size * (1 - fall * 0.5), 0, 6.2832); ctx.fill(); }
     }
     return false;
   }
@@ -75,9 +81,9 @@
         var mid = (one.x + two.x) / 2;
         // Back side first, so the front one covers it where they cross
         (one.z < two.z ? [one, two] : [two, one]).forEach(function (p) {
-          var base = piece(s, k, id, p.slot, (p.x + mid) / 2, y, 2, p.color, p.depth, t);
-          var edge = piece(s, k, id, p.slot + 2, p.x, y, 3.2, BACKBONE, p.depth, t);
-          if (base && edge) rung(s, p.x, mid, y, p.color, p.depth);
+          var base = piece(s, k, id, p.slot, (p.x + mid) / 2, y, 2, p.base.color, p.depth, p.base.bits);
+          var edge = piece(s, k, id, p.slot + 2, p.x, y, 3.2, BACKBONE, p.depth);
+          if (base && edge) rung(s, p.x, mid, y, p.base.color, p.depth);
         });
       }
     });
@@ -85,9 +91,9 @@
   }
 
   // Where one edge of the strand sits: x across the page, z toward the viewer
-  function side(s, angle, color, slot) {
+  function side(s, angle, base, slot) {
     var z = Math.sin(angle);
-    return { x: s.x + Math.cos(angle) * s.amp, z: z, depth: 0.7 + 0.3 * z, color: color, slot: slot };
+    return { x: s.x + Math.cos(angle) * s.amp, z: z, depth: 0.7 + 0.3 * z, base: base, slot: slot };
   }
 
   function rung(s, x1, x2, y, color, depth) {
